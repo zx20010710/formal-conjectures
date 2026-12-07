@@ -30,6 +30,9 @@ The statements follow the formulation in Conjecture 1.1 of Tu's paper.
 
 * Binnan Tu, "Oda's conjecture for reflexive polytopes: some special cases",
   https://arxiv.org/abs/2511.04322, Conjecture 1.1.
+
+* Caius Folkerts, [Quadratic generation for smooth polytopes with long
+  edges](https://caiusfolkerts.com/research/papers/toric-quadratic-generation/), Theorem 1.1.
 -/
 
 @[expose] public section
@@ -91,6 +94,16 @@ integer decomposition property.
 theorem oda_conjecture :
     ∀ (n : ℕ) (P : Set (Fin n → ℝ)),
       IsSmoothLatticePolytope P → HasIDP P := by
+  sorry
+
+/-- Oda's conjecture holds in positive dimension $n$ when each edge has lattice length at
+least $n$. A lattice segment of length $m$ contains $m+1$ lattice points. -/
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000012"]
+theorem oda_conjecture.variants.long_edges (n : ℕ) (hn : 0 < n) (P : Set (Fin n → ℝ))
+    (hP : IsSmoothLatticePolytope P)
+    (hlen : ∀ v w, IsEdge P v w →
+      n + 1 ≤ (latticePoints (segment ℝ v w)).ncard) : HasIDP P := by
   sorry
 
 end Oda
